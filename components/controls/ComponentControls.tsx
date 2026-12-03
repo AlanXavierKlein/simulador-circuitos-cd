@@ -32,7 +32,7 @@ export type ComponentValueControlItem = {
 
 const MAX_RESISTANCE_OHMS = 1000;
 const MAX_VOLTAGE_VOLTS = 1000;
-const MAX_SLIDER_VALUE = 500;
+const MAX_SLIDER_VALUE = 200;
 
 function controlRange(
   component: ComponentValueControlItem,

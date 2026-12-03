@@ -10,6 +10,7 @@
 
 # local scratch files
 /tmp/
+/docs
 
 # local environment files
 .env*
