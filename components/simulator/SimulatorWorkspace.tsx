@@ -163,6 +163,11 @@ export function SimulatorWorkspace({
         <>
           {guide ? (
             <>
+              <ResultsPanel
+                circuit={circuit}
+                result={calculation.result}
+                primaryReadings={primaryReadings}
+              />
               {guide.resolution.mode === "prepend-analysis" ? (
                 <GuideExplanation
                   explanation={guide.resolution.explanation}
@@ -187,11 +192,6 @@ export function SimulatorWorkspace({
                   defaultOpen
                 />
               )}
-              <ResultsPanel
-                circuit={circuit}
-                result={calculation.result}
-                primaryReadings={primaryReadings}
-              />
             </>
           ) : (
             <>

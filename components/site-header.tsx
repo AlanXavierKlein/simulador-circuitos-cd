@@ -8,7 +8,7 @@ import { useState } from "react";
 import { ViewCounter } from "@/components/home/ViewCounter";
 
 const navigation: { href: string; label: string; external?: boolean }[] = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Inicio" },
   { href: "/guia", label: "Modo guía" },
   { href: "/constructor", label: "Constructor" },
   { href: "/ayuda", label: "Ayuda" },
