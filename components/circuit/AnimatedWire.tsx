@@ -39,6 +39,10 @@ function AnimatedWireComponent({
   const current = data?.current ?? 0;
   const intensity = Math.max(0, Math.min(1, data?.normalizedMagnitude ?? 0));
   const isStopped = Math.abs(current) < 1e-9;
+  // Escala fija por amperios: 1 A recorre los 48 px del ciclo en 1 s.
+  // El logaritmo comprime corrientes altas sin depender de las otras ramas.
+  const flowRate = Math.log1p(Math.abs(current)) / Math.LN2;
+  const animationDuration = isStopped ? 1 : 1 / flowRate;
   const referenceDirection = data?.referenceDirection ?? 1;
   const edgeAngle =
     (Math.atan2(targetY - sourceY, targetX - sourceX) * 180) / Math.PI;
@@ -76,7 +80,7 @@ function AnimatedWireComponent({
         strokeLinecap="round"
         className="animated-wire__flow"
         style={{
-          animationDuration: `${1.9 - intensity * 1.48}s`,
+          animationDuration: `${animationDuration}s`,
           animationDirection: current < 0 ? "reverse" : "normal",
           animationPlayState: isStopped ? "paused" : "running",
           opacity: isStopped ? 0.2 : 0.38 + intensity * 0.47,
